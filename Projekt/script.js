@@ -1,6 +1,5 @@
 const startButton = document.querySelector("#start");
 
-// NEU: Auf einen Klick reagieren
 startButton.addEventListener("click", () => {
     startButton.textContent = "Quiz gestartet!";});
 
@@ -10,14 +9,30 @@ const genf = document.querySelector("#genf");
 const basel = document.querySelector("#basel");
 const auswahl = document.querySelector("#auswahl");
 
+//Punktestand und Antwortstatus
+let punkte = 0;
+let beantwortet = false;
+const punkteAnzeige = document.querySelector("#punkte");
+
+//Antwort überprüfen
+function pruefeAntwort(antwort) {
+    if (beantwortet === true) { return; }
+    beantwortet = true;
+    if (antwort === "Bern") { auswahl.textContent = "Richtig! Bern ist die Hauptstadt."; auswahl.style.color = "green"; punkte+= 1; }
+    else { auswahl.textContent = "Falsch! Die richtige Antwort ist Bern."; auswahl.style.color = "red"; }
+
+    punkteAnzeige.textContent = `Punkte: ${punkte}`;
+}
+
+//Die vier EventListener verwenden jetzt die Funktion
 bern.addEventListener("click", () => {
-    auswahl.textContent = "Du hast Bern ausgewählt.";});
+    pruefeAntwort("Bern");});
 
 zuerich.addEventListener("click", () => {
-    auswahl.textContent = "Du hast Zürich ausgewählt.";});
+    pruefeAntwort("Zürich");});
 
 genf.addEventListener("click", () => {
-    auswahl.textContent = "Du hast Genf ausgewählt.";});
+    pruefeAntwort("Genf");});
 
 basel.addEventListener("click", () => {
-    auswahl.textContent = "Du hast Basel ausgewählt.";});
+    pruefeAntwort("Basel");});
