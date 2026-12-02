@@ -13,32 +13,51 @@ const auswahl = document.querySelector("#auswahl");
 let punkte = 0;
 let beantwortet = false;
 const punkteAnzeige = document.querySelector("#punkte");
+let aktuelleFrage = 0;
+const frageanzeige = document.querySelector("#frage");
+const weiterButton = document.querySelector("#weiter");
 
 //Fragen als Array mit Objekten
 const fragen = [
-    { land: "Schweiz", hauptstadt: "Bern" },
-    { land: "Deutschland", hauptstadt: "Berlin" }
+    { land: "Schweiz", hauptstadt: "Bern", antworten: ["Bern", "Zürich", "Genf", "Basel"] },
+    { land: "Deutschland", hauptstadt: "Berlin", antworten: ["Berlin", "Hamburg", "München", "Köln"] }
 ];
 
 //Antwort überprüfen
 function pruefeAntwort(antwort) {
     if (beantwortet === true) { return; }
     beantwortet = true;
-    if (antwort === fragen[0].hauptstadt) { auswahl.textContent = "Richtig! Bern ist die Hauptstadt."; auswahl.style.color = "green"; punkte+= 1; }
-    else { auswahl.textContent = "Falsch! Die richtige Antwort ist Bern."; auswahl.style.color = "red"; }
+    if (antwort === fragen[aktuelleFrage].hauptstadt) { auswahl.textContent = "Richtig!"; auswahl.style.color = "green"; punkte+= 1; }
+    else { auswahl.textContent = `Falsch! Richtig ist ${fragen[aktuelleFrage].hauptstadt}.`; auswahl.style.color = "red"; }
 
     punkteAnzeige.textContent = `Punkte: ${punkte}`;
 }
 
+function naechsteFrage() {
+    if (beantwortet === false) { return; }
+
+    if (aktuelleFrage === 0) {
+        aktuelleFrage = 1;
+        beantwortet = false;
+
+        frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[aktuelleFrage].land}?`;
+        bern.textContent = fragen[aktuelleFrage].antworten[0];
+        zuerich.textContent = fragen[aktuelleFrage].antworten[1];
+        genf.textContent = fragen[aktuelleFrage].antworten[2];
+        basel.textContent = fragen[aktuelleFrage].antworten[3];
+
+    auswahl.textContent = "";
+    } else {
+        frageanzeige.textContent = "Quiz beendet!";
+        auswahl.textContent = `Du hast ${punkte} von ${fragen.length} Punkten erreicht.`;
+        auswahl.style.color = "black";
+        weiterButton.disabled = true;
+    }   
+} 
+    weiterButton.addEventListener("click", naechsteFrage);
+
 //Die vier EventListener verwenden jetzt die Funktion
-bern.addEventListener("click", () => {
-    pruefeAntwort("Bern");});
-
-zuerich.addEventListener("click", () => {
-    pruefeAntwort("Zürich");});
-
-genf.addEventListener("click", () => {
-    pruefeAntwort("Genf");});
-
-basel.addEventListener("click", () => {
-    pruefeAntwort("Basel");});
+bern.addEventListener("click", () => { pruefeAntwort(bern.textContent); });
+zuerich.addEventListener("click", () => { pruefeAntwort(zuerich.textContent); });
+genf.addEventListener("click", () => { pruefeAntwort(genf.textContent); });
+basel.addEventListener("click", () => { pruefeAntwort(basel.textContent); });
