@@ -14,11 +14,17 @@ let punkte = 0;
 let beantwortet = false;
 const punkteAnzeige = document.querySelector("#punkte");
 
+//Fragen als Array mit Objekten
+const fragen = [
+    { land: "Schweiz", hauptstadt: "Bern" },
+    { land: "Deutschland", hauptstadt: "Berlin" }
+];
+
 //Antwort überprüfen
 function pruefeAntwort(antwort) {
     if (beantwortet === true) { return; }
     beantwortet = true;
-    if (antwort === "Bern") { auswahl.textContent = "Richtig! Bern ist die Hauptstadt."; auswahl.style.color = "green"; punkte+= 1; }
+    if (antwort === fragen[0].hauptstadt) { auswahl.textContent = "Richtig! Bern ist die Hauptstadt."; auswahl.style.color = "green"; punkte+= 1; }
     else { auswahl.textContent = "Falsch! Die richtige Antwort ist Bern."; auswahl.style.color = "red"; }
 
     punkteAnzeige.textContent = `Punkte: ${punkte}`;
