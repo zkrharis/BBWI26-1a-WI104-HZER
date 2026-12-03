@@ -7,10 +7,10 @@ startButton.addEventListener("click", () => {
     startButton.disabled = true;
 });
 
-const bern = document.querySelector("#bern");
-const zuerich = document.querySelector("#zuerich");
-const genf = document.querySelector("#genf");
-const basel = document.querySelector("#basel");
+const antwort1 = document.querySelector("#antwort1");
+const antwort2 = document.querySelector("#antwort2");
+const antwort3 = document.querySelector("#antwort3");
+const antwort4 = document.querySelector("#antwort4");
 const auswahl = document.querySelector("#auswahl");
 
 //Punktestand und Antwortstatus
@@ -54,10 +54,10 @@ function naechsteFrage() {
         beantwortet = false;
 
         frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[aktuelleFrage].land}?`;
-        bern.textContent = fragen[aktuelleFrage].antworten[0];
-        zuerich.textContent = fragen[aktuelleFrage].antworten[1];
-        genf.textContent = fragen[aktuelleFrage].antworten[2];
-        basel.textContent = fragen[aktuelleFrage].antworten[3];
+        antwort1.textContent = fragen[aktuelleFrage].antworten[0];
+        antwort2.textContent = fragen[aktuelleFrage].antworten[1];
+        antwort3.textContent = fragen[aktuelleFrage].antworten[2];
+        antwort4.textContent = fragen[aktuelleFrage].antworten[3];
 
     auswahl.textContent = "";
     } else {
@@ -78,10 +78,10 @@ function quizNeuStarten() {
 
     frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[0].land}?`;
 
-    bern.textContent = fragen[0].antworten[0];
-    zuerich.textContent = fragen[0].antworten[1];
-    genf.textContent = fragen[0].antworten[2];
-    basel.textContent = fragen[0].antworten[3];
+    antwort1.textContent = fragen[0].antworten[0];
+    antwort2.textContent = fragen[0].antworten[1];
+    antwort3.textContent = fragen[0].antworten[2];
+    antwort4.textContent = fragen[0].antworten[3];
 
     auswahl.textContent = "";
     punkteAnzeige.textContent = "Punkte: 0";
@@ -93,7 +93,7 @@ function quizNeuStarten() {
 
 neustartButton.addEventListener("click", quizNeuStarten);
 
-bern.addEventListener("click", () => pruefeAntwort(bern.textContent));
-zuerich.addEventListener("click", () => pruefeAntwort(zuerich.textContent));
-genf.addEventListener("click", () => pruefeAntwort(genf.textContent));
-basel.addEventListener("click", () => pruefeAntwort(basel.textContent));
+antwort1.addEventListener("click", () => pruefeAntwort(antwort1.textContent));
+antwort2.addEventListener("click", () => pruefeAntwort(antwort2.textContent));
+antwort3.addEventListener("click", () => pruefeAntwort(antwort3.textContent));
+antwort4.addEventListener("click", () => pruefeAntwort(antwort4.textContent));
