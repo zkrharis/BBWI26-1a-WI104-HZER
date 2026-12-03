@@ -24,7 +24,15 @@ const weiterButton = document.querySelector("#weiter");
 //Fragen als Array mit Objekten
 const fragen = [
     { land: "Schweiz", hauptstadt: "Bern", antworten: ["Bern", "Zürich", "Genf", "Basel"] },
-    { land: "Deutschland", hauptstadt: "Berlin", antworten: ["Berlin", "Hamburg", "München", "Köln"] }
+    { land: "Deutschland", hauptstadt: "Berlin", antworten: ["Berlin", "Hamburg", "München", "Köln"] },
+    { land: "Frankreich", hauptstadt: "Paris", antworten: ["Lyon", "Marseille", "Paris", "Nizza"] },
+    { land: "Italien", hauptstadt: "Rom", antworten: ["Mailand", "Rom", "Neapel", "Turin"] },
+    { land: "Spanien", hauptstadt: "Madrid", antworten: ["Barcelona", "Valencia", "Sevilla", "Madrid"] },
+    { land: "Österreich", hauptstadt: "Wien", antworten: ["Salzburg", "Graz", "Wien", "Linz"] },
+    { land: "Portugal", hauptstadt: "Lissabon", antworten: ["Porto", "Lissabon", "Braga", "Coimbra"] },
+    { land: "Griechenland", hauptstadt: "Athen", antworten: ["Athen", "Thessaloniki", "Patras", "Heraklion"] },
+    { land: "Norwegen", hauptstadt: "Oslo", antworten: ["Bergen", "Trondheim", "Stavanger", "Oslo"] },
+    { land: "Schweden", hauptstadt: "Stockholm", antworten: ["Göteborg", "Malmö", "Stockholm", "Uppsala"] }
 ];
 
 //Antwort überprüfen
@@ -40,8 +48,8 @@ function pruefeAntwort(antwort) {
 function naechsteFrage() {
     if (beantwortet === false) { return; }
 
-    if (aktuelleFrage === 0) {
-        aktuelleFrage = 1;
+    if (aktuelleFrage < fragen.length - 1) {
+        aktuelleFrage += 1;
         beantwortet = false;
 
         frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[aktuelleFrage].land}?`;
