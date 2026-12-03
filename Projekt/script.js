@@ -19,6 +19,7 @@ let beantwortet = false;
 const punkteAnzeige = document.querySelector("#punkte");
 let aktuelleFrage = 0;
 const frageanzeige = document.querySelector("#frage");
+const fortschritt = document.querySelector("#fortschritt");
 const weiterButton = document.querySelector("#weiter");
 const neustartButton = document.querySelector("#neustart");
 
@@ -53,6 +54,9 @@ function naechsteFrage() {
         aktuelleFrage += 1;
         beantwortet = false;
 
+        // Fortschrittsanzeige aktualisieren
+        fortschritt.textContent = `Frage ${aktuelleFrage + 1} von ${fragen.length}`;
+
         frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[aktuelleFrage].land}?`;
         antwort1.textContent = fragen[aktuelleFrage].antworten[0];
         antwort2.textContent = fragen[aktuelleFrage].antworten[1];
@@ -75,6 +79,7 @@ function quizNeuStarten() {
     aktuelleFrage = 0;
     punkte = 0;
     beantwortet = false;
+    fortschritt.textContent = `Frage 1 von ${fragen.length}`;
 
     frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[0].land}?`;
 
