@@ -20,6 +20,7 @@ const punkteAnzeige = document.querySelector("#punkte");
 let aktuelleFrage = 0;
 const frageanzeige = document.querySelector("#frage");
 const weiterButton = document.querySelector("#weiter");
+const neustartButton = document.querySelector("#neustart");
 
 //Fragen als Array mit Objekten
 const fragen = [
@@ -64,12 +65,35 @@ function naechsteFrage() {
         auswahl.textContent = `Du hast ${punkte} von ${fragen.length} Punkten erreicht.`;
         auswahl.style.color = "black";
         weiterButton.disabled = true;
+
+        weiterButton.hidden = true;
+        neustartButton.hidden = false;
     }   
 } 
-    weiterButton.addEventListener("click", naechsteFrage);
+weiterButton.addEventListener("click", naechsteFrage);
+function quizNeuStarten() {
+    aktuelleFrage = 0;
+    punkte = 0;
+    beantwortet = false;
 
-//Die vier EventListener verwenden jetzt die Funktion
-bern.addEventListener("click", () => { pruefeAntwort(bern.textContent); });
-zuerich.addEventListener("click", () => { pruefeAntwort(zuerich.textContent); });
-genf.addEventListener("click", () => { pruefeAntwort(genf.textContent); });
-basel.addEventListener("click", () => { pruefeAntwort(basel.textContent); });
+    frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[0].land}?`;
+
+    bern.textContent = fragen[0].antworten[0];
+    zuerich.textContent = fragen[0].antworten[1];
+    genf.textContent = fragen[0].antworten[2];
+    basel.textContent = fragen[0].antworten[3];
+
+    auswahl.textContent = "";
+    punkteAnzeige.textContent = "Punkte: 0";
+
+    weiterButton.disabled = false;
+    weiterButton.hidden = false;
+    neustartButton.hidden = true;
+}
+
+neustartButton.addEventListener("click", quizNeuStarten);
+
+bern.addEventListener("click", () => pruefeAntwort(bern.textContent));
+zuerich.addEventListener("click", () => pruefeAntwort(zuerich.textContent));
+genf.addEventListener("click", () => pruefeAntwort(genf.textContent));
+basel.addEventListener("click", () => pruefeAntwort(basel.textContent));
