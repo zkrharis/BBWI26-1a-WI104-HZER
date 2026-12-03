@@ -1,7 +1,11 @@
 const startButton = document.querySelector("#start");
+const quiz = document.querySelector("#quiz");
 
 startButton.addEventListener("click", () => {
-    startButton.textContent = "Quiz gestartet!";});
+    startButton.textContent = "Quiz gestartet!";
+    quiz.hidden = false;
+    startButton.disabled = true;
+});
 
 const bern = document.querySelector("#bern");
 const zuerich = document.querySelector("#zuerich");
