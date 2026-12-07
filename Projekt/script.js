@@ -12,6 +12,7 @@ const antwort2 = document.querySelector("#antwort2");
 const antwort3 = document.querySelector("#antwort3");
 const antwort4 = document.querySelector("#antwort4");
 const auswahl = document.querySelector("#auswahl");
+const antwortenBereich = document.querySelector(".antworten");
 
 //Punktestand und Antwortstatus
 let punkte = 0;
@@ -72,6 +73,7 @@ function naechsteFrage() {
 
         weiterButton.hidden = true;
         neustartButton.hidden = false;
+        antwortenBereich.hidden = true;
     }   
 } 
 weiterButton.addEventListener("click", naechsteFrage);
@@ -94,6 +96,7 @@ function quizNeuStarten() {
     weiterButton.disabled = false;
     weiterButton.hidden = false;
     neustartButton.hidden = true;
+    antwortenBereich.hidden = false;
 }
 
 neustartButton.addEventListener("click", quizNeuStarten);
