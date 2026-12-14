@@ -36,6 +36,16 @@ const fragen = [
     { land: "Schweden", hauptstadt: "Stockholm", antworten: ["Göteborg", "Malmö", "Stockholm", "Uppsala"] }
 ];
 
+function fragenMischen() {
+    // Von hinten nach vorne für jeden Platz eine zufällige Frage auswählen.
+    for (let i = fragen.length - 1; i > 0; i--) {
+        const zufallsIndex = Math.floor(Math.random() * (i + 1));
+        const zwischenSpeicher = fragen[i];
+        fragen[i] = fragen[zufallsIndex];
+        fragen[zufallsIndex] = zwischenSpeicher;
+    }
+}
+
 // Der Index beginnt bei 0, die sichtbare Fragennummer bei 1.
 function frageAnzeigen() {
     const frage = fragen[aktuelleFrage];
@@ -93,6 +103,7 @@ function naechsteFrage() {
 }
 
 function quizNeuStarten() {
+    fragenMischen();
     aktuelleFrage = 0;
     punkte = 0;
     punkteAnzeige.textContent = "Punkte: 0";
@@ -106,7 +117,7 @@ function quizNeuStarten() {
 startButton.addEventListener("click", () => {
     startButton.hidden = true;
     quiz.hidden = false;
-    frageAnzeigen();
+    quizNeuStarten();
 });
 
 weiterButton.addEventListener("click", naechsteFrage);
