@@ -1,15 +1,6 @@
 const startButton = document.querySelector("#start");
 const quiz = document.querySelector("#quiz");
 
-startButton.addEventListener("click", () => {
-    startButton.hidden = true;
-    quiz.hidden = false;
-});
-
-const antwort1 = document.querySelector("#antwort1");
-const antwort2 = document.querySelector("#antwort2");
-const antwort3 = document.querySelector("#antwort3");
-const antwort4 = document.querySelector("#antwort4");
 const auswahl = document.querySelector("#auswahl");
 const antwortBereich = document.querySelector(".antworten");
 const antwortButtons = document.querySelectorAll(".antworten button");
@@ -20,7 +11,7 @@ function antwortenSperren(gesperrt) {
     }
 }
 
-//Punktestand und Antwortstatus
+// Punktestand und Antwortstatus
 let punkte = 0;
 let beantwortet = false;
 const punkteAnzeige = document.querySelector("#punkte");
@@ -30,7 +21,7 @@ const fortschritt = document.querySelector("#fortschritt");
 const weiterButton = document.querySelector("#weiter");
 const neustartButton = document.querySelector("#neustart");
 
-//Fragen als Array mit Objekten
+// Fragen als Array mit Objekten
 const fragen = [
     { land: "Schweiz", hauptstadt: "Bern", antworten: ["Bern", "Zürich", "Genf", "Basel"] },
     { land: "Deutschland", hauptstadt: "Berlin", antworten: ["Berlin", "Hamburg", "München", "Köln"] },
@@ -44,14 +35,35 @@ const fragen = [
     { land: "Schweden", hauptstadt: "Stockholm", antworten: ["Göteborg", "Malmö", "Stockholm", "Uppsala"] }
 ];
 
-//Antwort überprüfen
+// Der Index beginnt bei 0, die sichtbare Fragennummer bei 1.
+function frageAnzeigen() {
+    const frage = fragen[aktuelleFrage];
+    fortschritt.textContent = `Frage ${aktuelleFrage + 1} von ${fragen.length}`;
+    frageanzeige.textContent = `Was ist die Hauptstadt von ${frage.land}?`;
+
+    // Jeder Button bekommt die Antwort mit demselben Index.
+    for (let i = 0; i < antwortButtons.length; i++) {
+        antwortButtons[i].textContent = frage.antworten[i];
+    }
+
+    beantwortet = false;
+    antwortenSperren(false);
+    auswahl.textContent = "";
+}
+// Antwort überprüfen
 function pruefeAntwort(antwort) {
     if (beantwortet === true) { return; }
     beantwortet = true;
     antwortenSperren(true);
-    if (antwort === fragen[aktuelleFrage].hauptstadt) { auswahl.textContent = "Richtig!"; auswahl.style.color = "green"; punkte+= 1; }
-    else { auswahl.textContent = `Falsch! Richtig ist ${fragen[aktuelleFrage].hauptstadt}.`; auswahl.style.color = "red"; }
-
+    const loesung = fragen[aktuelleFrage].hauptstadt;
+    if (antwort === loesung) {
+        auswahl.textContent = "Richtig!";
+        auswahl.style.color = "green";
+        punkte += 1;
+    } else {
+        auswahl.textContent = `Falsch! Richtig ist ${loesung}.`;
+        auswahl.style.color = "red";
+    }
     punkteAnzeige.textContent = `Punkte: ${punkte}`;
 }
 
@@ -64,19 +76,7 @@ function naechsteFrage() {
 
     if (aktuelleFrage < fragen.length - 1) {
         aktuelleFrage += 1;
-        beantwortet = false;
-        antwortenSperren(false);
-
-        // Fortschrittsanzeige aktualisieren
-        fortschritt.textContent = `Frage ${aktuelleFrage + 1} von ${fragen.length}`;
-
-        frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[aktuelleFrage].land}?`;
-        antwort1.textContent = fragen[aktuelleFrage].antworten[0];
-        antwort2.textContent = fragen[aktuelleFrage].antworten[1];
-        antwort3.textContent = fragen[aktuelleFrage].antworten[2];
-        antwort4.textContent = fragen[aktuelleFrage].antworten[3];
-
-        auswahl.textContent = "";
+        frageAnzeigen();
     } else {
         antwortBereich.hidden = true;
         frageanzeige.textContent = "Quiz beendet!";
@@ -86,35 +86,29 @@ function naechsteFrage() {
 
         weiterButton.hidden = true;
         neustartButton.hidden = false;
-    }   
-} 
-weiterButton.addEventListener("click", naechsteFrage);
+    }
+}
+
 function quizNeuStarten() {
     aktuelleFrage = 0;
-    antwortBereich.hidden = false;
-    antwortenSperren(false);
     punkte = 0;
-    beantwortet = false;
-    fortschritt.textContent = `Frage 1 von ${fragen.length}`;
-
-    frageanzeige.textContent = `Was ist die Hauptstadt von ${fragen[0].land}?`;
-
-    antwort1.textContent = fragen[0].antworten[0];
-    antwort2.textContent = fragen[0].antworten[1];
-    antwort3.textContent = fragen[0].antworten[2];
-    antwort4.textContent = fragen[0].antworten[3];
-
-    auswahl.textContent = "";
     punkteAnzeige.textContent = "Punkte: 0";
-
+    antwortBereich.hidden = false;
     weiterButton.disabled = false;
     weiterButton.hidden = false;
     neustartButton.hidden = true;
+    frageAnzeigen();
 }
 
+startButton.addEventListener("click", () => {
+    startButton.hidden = true;
+    quiz.hidden = false;
+    frageAnzeigen();
+});
+
+weiterButton.addEventListener("click", naechsteFrage);
 neustartButton.addEventListener("click", quizNeuStarten);
 
-antwort1.addEventListener("click", () => pruefeAntwort(antwort1.textContent));
-antwort2.addEventListener("click", () => pruefeAntwort(antwort2.textContent));
-antwort3.addEventListener("click", () => pruefeAntwort(antwort3.textContent));
-antwort4.addEventListener("click", () => pruefeAntwort(antwort4.textContent));
+for (const button of antwortButtons) {
+    button.addEventListener("click", () => pruefeAntwort(button.textContent));
+}
