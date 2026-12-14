@@ -2,9 +2,8 @@ const startButton = document.querySelector("#start");
 const quiz = document.querySelector("#quiz");
 
 startButton.addEventListener("click", () => {
-    startButton.textContent = "Quiz gestartet!";
+    startButton.hidden = true;
     quiz.hidden = false;
-    startButton.disabled = true;
 });
 
 const antwort1 = document.querySelector("#antwort1");
@@ -12,6 +11,14 @@ const antwort2 = document.querySelector("#antwort2");
 const antwort3 = document.querySelector("#antwort3");
 const antwort4 = document.querySelector("#antwort4");
 const auswahl = document.querySelector("#auswahl");
+const antwortBereich = document.querySelector(".antworten");
+const antwortButtons = document.querySelectorAll(".antworten button");
+
+function antwortenSperren(gesperrt) {
+    for (const button of antwortButtons) {
+        button.disabled = gesperrt;
+    }
+}
 
 //Punktestand und Antwortstatus
 let punkte = 0;
@@ -41,6 +48,7 @@ const fragen = [
 function pruefeAntwort(antwort) {
     if (beantwortet === true) { return; }
     beantwortet = true;
+    antwortenSperren(true);
     if (antwort === fragen[aktuelleFrage].hauptstadt) { auswahl.textContent = "Richtig!"; auswahl.style.color = "green"; punkte+= 1; }
     else { auswahl.textContent = `Falsch! Richtig ist ${fragen[aktuelleFrage].hauptstadt}.`; auswahl.style.color = "red"; }
 
@@ -48,11 +56,16 @@ function pruefeAntwort(antwort) {
 }
 
 function naechsteFrage() {
-    if (beantwortet === false) { return; }
+    if (beantwortet === false) {
+        auswahl.textContent = "Bitte wähle zuerst eine Antwort aus.";
+        auswahl.style.color = "red";
+        return;
+    }
 
     if (aktuelleFrage < fragen.length - 1) {
         aktuelleFrage += 1;
         beantwortet = false;
+        antwortenSperren(false);
 
         // Fortschrittsanzeige aktualisieren
         fortschritt.textContent = `Frage ${aktuelleFrage + 1} von ${fragen.length}`;
@@ -63,8 +76,9 @@ function naechsteFrage() {
         antwort3.textContent = fragen[aktuelleFrage].antworten[2];
         antwort4.textContent = fragen[aktuelleFrage].antworten[3];
 
-    auswahl.textContent = "";
+        auswahl.textContent = "";
     } else {
+        antwortBereich.hidden = true;
         frageanzeige.textContent = "Quiz beendet!";
         auswahl.textContent = `Du hast ${punkte} von ${fragen.length} Punkten erreicht.`;
         auswahl.style.color = "black";
@@ -77,6 +91,8 @@ function naechsteFrage() {
 weiterButton.addEventListener("click", naechsteFrage);
 function quizNeuStarten() {
     aktuelleFrage = 0;
+    antwortBereich.hidden = false;
+    antwortenSperren(false);
     punkte = 0;
     beantwortet = false;
     fortschritt.textContent = `Frage 1 von ${fragen.length}`;

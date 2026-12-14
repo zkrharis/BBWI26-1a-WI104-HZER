@@ -28,7 +28,7 @@ h2 {margin-top: 40px;}
     margin-top: 20px;}
 
 /* Antwortmöglichkeiten in zwei Spalten anzeigen */
-.antworten {
+.antworten:not([hidden]) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
