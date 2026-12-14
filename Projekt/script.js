@@ -18,6 +18,7 @@ const punkteAnzeige = document.querySelector("#punkte");
 let aktuelleFrage = 0;
 const frageanzeige = document.querySelector("#frage");
 const fortschritt = document.querySelector("#fortschritt");
+const balken = document.querySelector("#balken");
 const weiterButton = document.querySelector("#weiter");
 const neustartButton = document.querySelector("#neustart");
 
@@ -38,6 +39,8 @@ const fragen = [
 // Der Index beginnt bei 0, die sichtbare Fragennummer bei 1.
 function frageAnzeigen() {
     const frage = fragen[aktuelleFrage];
+    balken.max = fragen.length;
+    balken.value = aktuelleFrage + 1;
     fortschritt.textContent = `Frage ${aktuelleFrage + 1} von ${fragen.length}`;
     frageanzeige.textContent = `Was ist die Hauptstadt von ${frage.land}?`;
 
@@ -58,11 +61,11 @@ function pruefeAntwort(antwort) {
     const loesung = fragen[aktuelleFrage].hauptstadt;
     if (antwort === loesung) {
         auswahl.textContent = "Richtig!";
-        auswahl.style.color = "green";
+        auswahl.style.color = "#136344";
         punkte += 1;
     } else {
         auswahl.textContent = `Falsch! Richtig ist ${loesung}.`;
-        auswahl.style.color = "red";
+        auswahl.style.color = "#ac3021";
     }
     punkteAnzeige.textContent = `Punkte: ${punkte}`;
 }
@@ -70,7 +73,7 @@ function pruefeAntwort(antwort) {
 function naechsteFrage() {
     if (beantwortet === false) {
         auswahl.textContent = "Bitte wähle zuerst eine Antwort aus.";
-        auswahl.style.color = "red";
+        auswahl.style.color = "#ac3021";
         return;
     }
 

@@ -1,32 +1,74 @@
 body {
     font-family: Arial, sans-serif;
     text-align: center;
-    background-color: #f2f2f2;
-    padding: 50px;
-    max-width: 700px;
-    margin: 0 auto;
+    margin: 0;
+    color: #fff4d8;
+    background: #113f3c url("landschaft.svg") center bottom / 100% 100% no-repeat;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
 }
 
-h1 {color: #333;}
+main {
+    width: min(660px, 92%);
+    padding: 24px 0;
+}
 
-button {background-color: #2563eb;
-    color: white;
-    padding: 10px 20px;
+.rubrik {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffd27a;
+}
+
+h1 {
+    font: bold clamp(40px, min(9vw, 12vh), 98px)/1 Georgia, serif;
+    letter-spacing: -.05em;
+    margin: 20px 0;
+}
+
+h1 span {
+    display: block;
+    color: #ffbd55;
+    font-style: italic;
+}
+
+.intro {
+    font-size: clamp(17px, 2vw, 21px);
+    margin-bottom: 30px;
+    text-shadow: 0 1px 4px #073334;
+}
+
+button {
+    background: #ffbd55;
+    color: #103936;
+    padding: 16px 28px;
     border: none;
-    border-radius: 5px;
+    border-radius: 32px;
     cursor: pointer;
-    font-size: 16px;
+    font: bold 17px Arial, sans-serif;
+    box-shadow: 0 4px #bf642f;
+}
 
-/* Abstand zwischen den Buttons */
-    margin: 5px;}
+button:enabled:hover { background: #ffda84; }
+button:focus-visible { outline: 4px solid #ed7135; outline-offset: 4px; }
+button:disabled { cursor: default; }
+#start::after, #weiter::after { content: " →"; }
+#start { margin-bottom: 20vh; }
 
-/* Abstand oberhalb der Quizfrage */
-h2 {margin-top: 40px;}
+/* Während des Quiz bleibt mehr Platz für die Frage. */
+main:has(#quiz:not([hidden])) .intro,
+main:has(#quiz:not([hidden])) .rubrik { display: none; }
+main:has(#quiz:not([hidden])) h1 { font-size: clamp(32px, 6vw, 48px); }
+main:has(#quiz:not([hidden])) span { display: inline; }
 
-/* Text der ausgewählten Antwort */
-#auswahl {font-weight: bold;
-    margin-top: 20px;}
-
+#fortschritt, #punkte { margin: 0; font-weight: bold; }
+#fortschritt { text-align: left; }
+#punkte { position: absolute; top: 28px; right: 6%; }
+progress { width: 100%; accent-color: #15836b; margin-top: 10px; }
+h2 { font: bold clamp(24px, 4vw, 32px)/1.15 Georgia, serif; }
+#auswahl { font-weight: bold; min-height: 1.3em; }
 /* Antwortmöglichkeiten in zwei Spalten anzeigen */
 .antworten:not([hidden]) {
     display: grid;
@@ -37,14 +79,38 @@ h2 {margin-top: 40px;}
 
 /* Quizbereich optisch hervorheben */
 #quiz {
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    background-color: #fff6e1;
+    color: #103936;
+    padding: 28px 6% 34px;
+    border-radius: 24px;
+    box-shadow: 0 16px 45px #08272555;
     margin-top: 25px;
 }
 
 /* Antwortmöglichkeiten beim Quizende verstecken */
 .antworten[hidden] {
     display: none;
+}
+
+.antworten button {
+    background: #fffcf3;
+    border: 2px solid #b8cebb;
+    border-radius: 14px;
+    box-shadow: none;
+    padding: 16px 6px;
+}
+
+.antworten button:enabled:hover {
+    background: #d9f3dc;
+    border-color: #15836b;
+}
+
+.antworten button:disabled { background: #e9e5d8; }
+
+@media (max-width: 600px) {
+    body { background-size: 165% 100%; }
+    .antworten:not([hidden]) { grid-template-columns: 1fr; }
+    .antworten button { padding: 11px; }
+    #fortschritt, #punkte { font-size: 14px; }
 }

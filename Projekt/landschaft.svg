@@ -1,0 +1,39 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#092f32"/><stop offset=".49" stop-color="#17635b"/>
+      <stop offset=".73" stop-color="#ffb267"/><stop offset="1" stop-color="#fa7152"/>
+    </linearGradient>
+    <path id="pine" d="M0 0l-18 52 9-4-20 43 14-6-26 53h82L15 85l14 6L9 48l9 4Z"/>
+    <g id="forest">
+      <use href="#pine" transform="translate(0 28) scale(.9)"/>
+      <use href="#pine" transform="translate(41 63) scale(.66)"/>
+      <use href="#pine" transform="translate(82 0) scale(1.12)"/>
+      <use href="#pine" transform="translate(130 45) scale(.8)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v900H0z"/>
+  <g fill="#ffefbf">
+    <path id="star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" transform="translate(280 182)"/>
+    <use href="#star" x="765" y="-90"/><use href="#star" x="930" y="180"/><use href="#star" x="-118" y="189"/>
+    <circle cx="430" cy="97" r="2"/><circle cx="82" cy="219" r="3"/><circle cx="1310" cy="122" r="2"/>
+    <circle cx="1150" cy="247" r="2"/><circle cx="377" cy="387" r="2"/>
+  </g>
+  <circle fill="#ffcc70" cx="1110" cy="594" r="108"/>
+  <path fill="#ce7352" d="M0 620L252 475 500 648 657 589 828 665 1060 561 1180 621 1440 479V900H0"/>
+  <path fill="#36756a" d="M0 412L91 467 151 442 329 590 388 555 631 709 810 723 966 645 1024 661 1290 495 1440 580V900H0"/>
+  <path fill="#f9db9d" d="M251 475l-56 54 56-24 21 23 6-14 48 13ZM1290 495l-87 54 64-23 12 15 18-21 59 13Z"/>
+  <path fill="#174e49" d="M0 529L250 632 298 619 596 752 897 752 1135 665 1211 668 1440 513V900H0"/>
+  <path fill="#6fb29a" d="M0 746H1440V900H0z"/>
+  <path stroke="#ffe199" stroke-width="5" d="M640 768h275m-347 17h192m-20 22h155m-270 22h178m-149 30h100"/>
+  <g fill="#0c3938">
+    <use href="#forest" transform="translate(0 482) scale(1.4)"/><use href="#forest" x="223" y="605"/>
+    <use href="#forest" x="1100" y="598"/><use href="#forest" transform="translate(1250 464) scale(1.5)"/>
+    <path d="M0 623L530 777H0ZM1440 604L906 777H1440Z"/>
+  </g>
+  <g fill="#07282b">
+    <use href="#forest" transform="translate(10 595) scale(2)"/><use href="#forest" x="300" y="724"/>
+    <use href="#forest" transform="translate(1190 579) scale(2)"/><use href="#forest" x="1010" y="720"/>
+    <path d="M0 749L648 900H0ZM1440 721L783 900H1440Z"/>
+  </g>
+</svg>
