@@ -93,7 +93,8 @@ function naechsteFrage() {
     } else {
         antwortBereich.hidden = true;
         frageanzeige.textContent = "Quiz beendet!";
-        auswahl.textContent = `Du hast ${punkte} von ${fragen.length} Punkten erreicht.`;
+        const prozent = Math.round((punkte / fragen.length) * 100);
+        auswahl.textContent = `Du hast ${punkte} von ${fragen.length} Punkten erreicht (${prozent} %).`;
         auswahl.style.color = "black";
         weiterButton.disabled = true;
 
